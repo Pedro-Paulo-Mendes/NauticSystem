@@ -41,6 +41,13 @@ class Produto(TimeStampedModel):
         CARRINHO = "CRN", "Carrinho"
         OLEO = "OLE", "Óleo"
 
+    class MarcaMotor(models.TextChoices):
+        YAMAHA = "YAMAHA", "Yamaha"
+        MERCURY = "MERCURY", "Mercury"
+        TOHATSU = "TOHATSU", "Tohatsu"
+        HIDEA = "HIDEA", "Hidea"
+        SUZUKI = "SUZUKI", "Suzuki"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     codigo = models.CharField(
@@ -92,6 +99,13 @@ class Produto(TimeStampedModel):
     estoque_minimo = models.PositiveIntegerField("Estoque mínimo", default=0)
 
     marca = models.CharField("Marca / Fabricante", max_length=100, blank=True)
+    marca_motor = models.CharField(
+        "Marca do motor",
+        max_length=10,
+        choices=MarcaMotor.choices,
+        blank=True,
+        help_text="Apenas para motores de popa.",
+    )
     observacoes = models.TextField("Observações", blank=True)
 
     ativo = models.BooleanField("Ativo", default=True)
