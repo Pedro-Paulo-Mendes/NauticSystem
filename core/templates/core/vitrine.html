@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+
+{% block conteudo %}
+    <h2>Nossos Produtos</h2>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        {% for produto in produtos %}
+            <div style="border: 1px solid #ccc; padding: 15px; border-radius: 8px; width: 250px;">
+                <h3>{{ produto.descricao }}</h3>
+                <p><strong>Categoria:</strong> {{ produto.get_categoria_display }}</p>
+                <p><strong>Código:</strong> {{ produto.codigo }}</p>
+                
+                <h4 style="color: green;">R$ {{ produto.preco_unitario }}</h4>
+                
+                {% if produto.estoque_atual > 0 %}
+                    <p>Em estoque: {{ produto.estoque_atual }}</p>
+                    <button>Adicionar ao Carrinho</button>
+                {% else %}
+                    <p style="color: red;">Esgotado</p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>Nenhum produto cadastrado no momento.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

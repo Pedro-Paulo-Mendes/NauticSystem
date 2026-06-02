@@ -41,6 +41,7 @@ class Produto(TimeStampedModel):
         CARRINHO = "CRN", "Carrinho"
         OLEO = "OLE", "Óleo"
 
+
     class MarcaMotor(models.TextChoices):
         YAMAHA = "YAMAHA", "Yamaha"
         MERCURY = "MERCURY", "Mercury"
@@ -64,6 +65,13 @@ class Produto(TimeStampedModel):
         default=Categoria.MOTOR_POPA,
     )
 
+    imagem = models.ImageField(
+        "Foto do Produto", 
+        upload_to="produtos/", 
+        blank=True, 
+        null=True
+    )
+    
     # ---- Campos fiscais ----
     ncm = models.CharField(
         "NCM",

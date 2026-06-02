@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # Apps do projeto
-    'core',
+    'core.apps.CoreConfig',
 ]
 
 MIDDLEWARE = [
@@ -119,6 +119,10 @@ USE_TZ = False
 
 STATIC_URL = 'static/'
 
+# Adicione estas configurações para uploads de imagens:
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 JAZZMIN_SETTINGS = {
     "site_title": "NauticSystem",
     "site_header": "NauticSystem",
@@ -133,13 +137,26 @@ JAZZMIN_SETTINGS = {
     ],
     "show_sidebar": True,
     "navigation_expanded": True,
+  
+
     "icons": {
         "core.Cliente": "fas fa-users",
-        "core.Produto": "fas fa-box",
+        "core.Produto": "fas fa-box",         
         "core.ItemRastreado": "fas fa-barcode",
         "core.Pedido": "fas fa-shopping-cart",
         "core.RevisaoMotor": "fas fa-tools",
     },
+
+
+    "hide_models": ["core.ItemPedido"],
+
+    "order_with_respect_to": [
+        "core.Pedido",
+        "core.Cliente",
+        "core.Produto",
+        "core.ItemRastreado",
+        "core.RevisaoMotor",
+    ],
 }
 
 JAZZMIN_UI_CONFIG = {
